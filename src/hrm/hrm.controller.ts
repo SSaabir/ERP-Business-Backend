@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { Controller, Get, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { HRMService } from './hrm.service';

@@ -41,5 +41,31 @@ export class ProductsController {
   remove(@Param('id') id: string) {
     return this.productsService.remove(id);
   }
+
+  // ==================== BARCODE ENDPOINTS ====================
+
+  @Get('barcodes')
+  @ApiOperation({ summary: 'List all barcodes' })
+  getAllBarcodes() {
+    return this.productsService.listBarcodes();
+  }
+
+  @Get('barcodes/lookup/:barcode')
+  @ApiOperation({ summary: 'Lookup product by barcode' })
+  lookupBarcode(@Param('barcode') barcode: string) {
+    return this.productsService.lookupBarcode(barcode);
+  }
+
+  @Post('barcodes')
+  @ApiOperation({ summary: 'Create barcode for product' })
+  createBarcode(@Body() dto: { barcode: string; productId: string; type: string }) {
+    return this.productsService.createBarcode(dto);
+  }
+
+  @Post('barcodes/generate/:productId')
+  @ApiOperation({ summary: 'Generate barcode for product' })
+  generateBarcode(@Param('productId') productId: string) {
+    return this.productsService.generateBarcodeForProduct(productId);
+  }
 }
 
